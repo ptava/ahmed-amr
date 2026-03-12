@@ -1,0 +1,94 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+ =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  dev
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+application       foamRun;
+
+solver            incompressibleFluid;
+
+startFrom         startTime;
+
+startTime         0;
+
+stopAt            endTime;
+
+endTime           3.0;
+
+startDeltaT       1e-2;
+
+deltaT            $startDeltaT;   // controlled via FO_setDeltaT
+
+targetDeltaT      6e-4;
+
+writeControl      runTime;
+
+writeInterval     3.0;
+
+purgeWrite        0;
+
+writeFormat       binary;
+
+writePrecision    6;
+
+writeCompression  off;
+
+timeFormat        general;
+
+timePrecision     7;
+
+adjustTimeStep    no;
+
+maxCo             0.2;      // can be controlled via FO_setMaxCo
+
+runTimeModifiable yes;
+
+foStartAverage    20;      // time to start averaging
+
+foEndAverage      80;      // time to end averaging
+
+foLfStart         20;      // start of acquisition (low frequency)
+
+foLfEnd           80;      // end of acquisition (low frequency)
+
+foLfDeltaT        5;     // acquisition time (low frequency)
+
+foHfStart         40;      // start of acquisition (high frequency)
+
+foHfEnd           40.3;      // end of acquisition (high frequency)
+
+foHfDeltaT        0.01;     // acquisition time (high frequency)
+
+libs (
+    "libfieldFunctionObjects.so"
+    "libforces.so"
+    "libmyfiniteVolume.so"
+    "libmyfvMeshTopoChangers.so"
+    "libmyincompressibleMomentumTransportModels.so"
+    "libfvMeshDistributors.so"
+);
+
+OptimisationSwitches
+{
+    fileModificationSkew     0.5;
+    fileHandler              collated;
+}
+
+DebugSwitches
+{
+    // sasRefineIndicator 1;
+    // myrefiner    1;
+}
+
+// ************************************************************************* //

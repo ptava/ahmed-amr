@@ -1,0 +1,31 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+
+setDeltaT
+{
+    libs            ("libutilityFunctionObjects.so");
+    type            setTimeStep;
+    enabled         true;
+    start           $../controlDict!startDeltaT;
+    target          $../controlDict!targetDeltaT;
+
+    deltaT
+    {
+        type            table;
+        values
+        (
+            (0.0  $start)
+            (10.0 $target)
+        );
+        interpolationScheme     linear;
+        outOfBounds     clamp;
+    }
+}
+
+
+// ************************************************************************* //

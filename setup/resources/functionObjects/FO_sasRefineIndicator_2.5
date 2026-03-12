@@ -1,0 +1,29 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+
+sasRefineIndicator
+{
+    libs             ("libmyfieldFunctionObjects.so");
+    type             sasRefineIndicator;
+    result           sasRefineIndicator;
+    enabled          true;
+    executeAtStart   false;
+    executeControl   timeStep;
+    executeInterval  1;
+    writeControl     writeTime;
+    cellZone         refineRegion;
+    focusRegion      core;
+    transferFunction safeScaler;
+    weight1          1;
+    weight2          1;
+    alpha            0.4;
+    sigma            1;
+}
+
+
+// ************************************************************************* //

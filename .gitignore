@@ -1,0 +1,22 @@
+# OpenFOAM-generated case outputs
+[1-9]*
+[1-9]*.*
+0/
+processor*/
+postProcessing/
+VTK*/
+sets/
+surfaces/
+triSurface/
+
+# Mesh and runtime artifacts
+constant/polyMesh/
+constant/extendedFeatureEdgeMesh/
+constant/cellToRegion/
+dynamicCode/
+
+# Logs and convenience files
+*.foam
+*.OpenFOAM
+log*
+*vtk

@@ -1,0 +1,12 @@
+#!/usr/bin/bash
+set -euo pipefail
+. "$WM_PROJECT_DIR/bin/tools/CleanFunctions"
+
+echo "⇲ Create grid"
+bash resources/scripts/runMesh.sh
+echo "⭓ Grid created"
+
+echo "⇲ Run simulation"
+bash resources/scripts/runSimulation.sh
+echo "⭓ Simulation finished"
+

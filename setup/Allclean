@@ -1,0 +1,13 @@
+#!/usr/bin/bash
+set -euo pipefail
+. "$WM_PROJECT_DIR/bin/tools/CleanFunctions"
+
+echo "⇲ Cleaning case"
+cleanCase
+
+# Reset constant/ and system/ to be empty
+rm -rf constant system 0 2>/dev/null || true
+mkdir -p constant system
+
+echo "⭓ Case cleaned"
+
