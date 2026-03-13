@@ -18,8 +18,9 @@ runApplication blockMesh
 
 # Create grid
 runApplication decomposePar -force
-runParallel snappyHexMesh -overwrite
+runParallel snappyHexMesh
 runParallel renumberMesh -overwrite -constant
+runParallel checkMesh -allTopology -allGeometry
 
 # Restore boudary conditions
 ls -d processor* | xargs -i rm -rf ./{}/0

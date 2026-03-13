@@ -41,4 +41,5 @@ case "$gridType" in
 esac
 
 foamDictionary "$caseDir/system/blockMeshDict" -entry "blocks" \
-    -set "( hex (0 1 2 3 4 5 6 7) ($cells) simpleGrading (1 1 1) )"
+    -set "( hex (0 1 2 3 4 5 6 7) ($cells) simpleGrading (1 1 1) )" \
+    > /dev/null 2>&1 && echo "Updated background grid with ($cells) cells"

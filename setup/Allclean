@@ -9,5 +9,7 @@ cleanCase
 rm -rf constant system 0 2>/dev/null || true
 mkdir -p constant system
 
-echo "⭓ Case cleaned"
+# Reset .gitkeep files
+touch constant/.gitkeep system/.gitkeep
 
+echo "⭓ Case cleaned"
