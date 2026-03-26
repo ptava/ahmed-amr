@@ -24,8 +24,8 @@ Average
     log            yes;
     functionObject forceCoeffs1;
     fields         (Cd Cl Cl(f) Cl(r) Cs);
-    timeStart      $../controlDict!foStartAverage;
-    timeEnd        $../controlDict!foEndAverage;
+    startTime      $../controlDict!foStartAverage;
+    endTime        $../controlDict!foEndAverage;
     window         $../controlDict!foEndAverage; // they set 80 on 60 window
     windowType     approximate;
 }    

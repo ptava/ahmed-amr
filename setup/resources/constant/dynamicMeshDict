@@ -22,9 +22,9 @@ topoChanger
 
     refineInterval     4;
 
-    maxRefinement      1;
+    maxRefinement      10;
 
-    maxCells           700000;
+    maxCells           20000000;
 
     field              sasRefineIndicator;
 
@@ -42,7 +42,7 @@ topoChanger
     {
         type           table;
         outOfBounds    clamp;
-        values         ((0.1 0.0) (1.25 0.3) (1.95 1.0));
+        values         ((2.0 0.0) (8.0 0.1) (13.0 1.0));
     }
 
 }

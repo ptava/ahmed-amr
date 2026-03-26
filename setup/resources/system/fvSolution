@@ -22,10 +22,10 @@ solvers
         tolerance               1e-8;
         relTol                  0.01;
         smoother                DICGaussSeidel;
-        cacheAgglomeration      true;
-        nCellsInCoarsestLevel   20;
-        agglomerator            faceAreaPair;
-        mergeLevels             1;
+        // cacheAgglomeration      true;
+        // nCellsInCoarsestLevel   20;
+        // agglomerator            faceAreaPair;
+        // mergeLevels             1;
     }
     Phi
     {

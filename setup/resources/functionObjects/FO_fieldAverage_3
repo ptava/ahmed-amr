@@ -23,8 +23,8 @@ fieldAverage
     writeControl       writeTime;
     resetOnRestart     false;
     resetOnOutput      false;
-    startTime          $../controlDict!foLfStart;
-    endTime            $../controlDict!foLfEnd;
+    startTime          $../controlDict!foStartAverage;
+    endTime            $../controlDict!foLfEndAverage;
     fields
     (
         nut

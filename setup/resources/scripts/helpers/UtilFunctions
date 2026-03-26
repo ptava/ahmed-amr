@@ -46,7 +46,7 @@ set_fos() {
 
     for fo in "${sorted_fo_files[@]}"; do
         name=$(basename "$fo")
-        echo -e "    *$name"
+        echo -e "    +$name"
         fo_block+="\t#include \"\${FOAM_CASE}/system/functionObjects/$name\"\n"
     done
     

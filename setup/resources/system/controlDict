@@ -24,7 +24,7 @@ startTime         0;
 
 stopAt            endTime;
 
-endTime           3.0;
+endTime           80;
 
 startDeltaT       1e-2;
 
@@ -34,7 +34,7 @@ targetDeltaT      6e-4;
 
 writeControl      runTime;
 
-writeInterval     3.0;
+writeInterval     80;
 
 purgeWrite        0;
 
@@ -64,11 +64,19 @@ foLfEnd           80;      // end of acquisition (low frequency)
 
 foLfDeltaT        5;     // acquisition time (low frequency)
 
-foHfStart         40;      // start of acquisition (high frequency)
+foHfStart         20;      // start of acquisition (high frequency)
 
-foHfEnd           40.3;      // end of acquisition (high frequency)
+foHfEnd           20.5;      // end of acquisition (high frequency)
 
 foHfDeltaT        0.01;     // acquisition time (high frequency)
+
+foOutCorrInterval 3;     // interval for outerCorrectors update
+
+foRelaxFactInterval 0.02; // interval for relaxation factor update
+
+foDeltaTInterval 0.02;     // interval for deltaT update
+
+foDeltaTWindow   10;     // window size for deltaT update
 
 libs (
     "libfieldFunctionObjects.so"

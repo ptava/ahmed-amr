@@ -13,6 +13,7 @@ setDeltaT
     enabled         true;
     start           $../controlDict!startDeltaT;
     target          $../controlDict!targetDeltaT;
+    window          $../controlDict!foDeltaTWindow;
 
     deltaT
     {
@@ -20,7 +21,7 @@ setDeltaT
         values
         (
             (0.0  $start)
-            (10.0 $target)
+            ($window $target)
         );
         interpolationScheme     linear;
         outOfBounds     clamp;

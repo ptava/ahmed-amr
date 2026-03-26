@@ -140,16 +140,6 @@ castellatedMeshControls
                 inGroups (ahmedGroup);
             }
         }
-
-        // Define cellZone for Adaptive Mesh Refinement (AMR)
-        refinementBox
-        {
-            level    (6 6);
-            cellZone refineRegion;
-            faceZone refineRegionFaces;
-            mode     inside;
-            faceType internal;
-        }
     }
 
     // Resolve sharp angles
@@ -170,6 +160,11 @@ castellatedMeshControls
 
     refinementRegions
     {
+        refinementBox
+        {
+            mode inside;
+            levels ((1E15 6));
+        }
         refinementBox2
         {
             mode inside;

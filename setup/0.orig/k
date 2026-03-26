@@ -47,7 +47,7 @@ boundaryField
     ahmedGroup
     {
         type            kqRWallFunction;
-        value           $internalField;
+        value           ahmedTKE;
     }
 
     upperWall

@@ -7,20 +7,24 @@
 \*---------------------------------------------------------------------------*/
 forceCoeffs1
 {
-    type         forceCoeffs;
-    writeControl timeStep;
-    timeInterval 1;
-    log          yes;
-    patches      ( ahmedGroup );
-    rho          rhoInf;
-    rhoInf       1;
-    liftDir      (0 0 1);
-    dragDir      (1 0 0);
-    CofR         (-0.502 0 0);
-    pitchAxis    (0 1 0);
-    magUInf      1;
-    lRef         1.04;
-    Aref         0.112032;
+    type            forceCoeffs;
+    startTime       $../controlDict!foStartAverage;
+    endTime         $../controlDict!foEndAverage;
+    executeControl  timeStep;
+    executeInterval 1;
+    writeControl    writeTime;
+    timeInterval    1;
+    log             yes;
+    patches         ( ahmedGroup );
+    rho             rhoInf;
+    rhoInf          1;
+    liftDir         (0 0 1);
+    dragDir         (1 0 0);
+    CofR            (-0.502 0 0);
+    pitchAxis       (0 1 0);
+    magUInf         1;
+    lRef            1.04;
+    Aref            0.112032;
 }
 
 
