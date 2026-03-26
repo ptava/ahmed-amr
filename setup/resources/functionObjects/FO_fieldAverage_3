@@ -24,7 +24,7 @@ fieldAverage
     resetOnRestart     false;
     resetOnOutput      false;
     startTime          $../controlDict!foStartAverage;
-    endTime            $../controlDict!foLfEndAverage;
+    endTime            $../controlDict!foEndAverage;
     fields
     (
         nut

@@ -1,5 +1,31 @@
 #!/bin/bash
 ###############################################################################
+# set_parallel <n_procs> <dictionary>
+#
+# • Sets the number of processsors in dictionary
+#
+#################################################################################
+set_parallel() {
+    local n_proc="$1"
+    local file="$2"
+
+    if ! command -v foamDictionary >/dev/null 2>&1; then
+        echo "Error: foamDictionary not found in PATH." >&2
+        return 1
+    fi
+
+    #--- sanity checks
+    if [[ -z "${n_proc}" || -z "${file}" ]]; then
+        echo "Usage: set_parallel <n_proc> <dictionary>" >&2
+        return 1
+    fi
+
+    #--- set number of processors
+    foamDictionary "$caseDir/system/decomposeParDict" -entry "numberOfSubdomains" \
+        -set "$nProc" > /dev/null 2>&1 && echo "Set number of processors to $nProc in decomposeParDict"
+}
+
+###############################################################################
 # set_fos <FOsDir> <path-to-file>
 #
 # • Adds all FOs in the directory to system/controlDict/functions.

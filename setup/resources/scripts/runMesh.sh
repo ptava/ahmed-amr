@@ -3,12 +3,13 @@ set -euo pipefail
 
 . "$WM_PROJECT_DIR/bin/tools/RunFunctions" 
 
-grid="coarse"
+gridType=$1
+nProc=$2
 
 caseDir="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
 # Prepare case folders
-bash "${caseDir}/resources/scripts/prepare.sh" ${grid}
+bash "${caseDir}/resources/scripts/prepare.sh" ${gridType} ${nProc}
 
 # Get surface features
 runApplication surfaceFeatures
@@ -20,6 +21,7 @@ runApplication blockMesh
 runApplication decomposePar -force
 runParallel snappyHexMesh
 runParallel renumberMesh -overwrite -constant
+runParallel createZones
 runParallel checkMesh -allTopology -allGeometry
 
 # Restore boudary conditions

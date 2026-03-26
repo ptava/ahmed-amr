@@ -1,9 +1,10 @@
 #!/usr/bin/bash
 set -euo pipefail
-. "$WM_PROJECT_DIR/bin/tools/CleanFunctions"
+gridType="coarse"
+nProc=16
 
 echo "⇲ Create grid"
-bash resources/scripts/runMesh.sh
+bash resources/scripts/runMesh.sh ${gridType} ${nProc}
 echo "⭓ Grid created"
 
 echo "⇲ Run simulation"

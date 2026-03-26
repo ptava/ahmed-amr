@@ -2,6 +2,7 @@
 set -euo pipefail
 
 gridType="${1:-coarse}"
+nProc="${2:-16}"
 
 caseDir="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 . "$caseDir/resources/scripts/helpers/UtilFunctions"
@@ -17,7 +18,16 @@ mkdir -p "$caseDir/system/functionObjects"
 rsync -a --delete "$caseDir/resources/functionObjects/" "$caseDir/system/functionObjects/"
 
 # Add sorted function objects to functions dictionary file
-set_fos "$caseDir/system/functionObjects" "$caseDir/system/functions"
+set_fos "$caseDir/system/functionObjects" "$caseDir/system/functions" || {
+    echo "Failed to set function objects in functions dictionary."
+    exit 1
+}
+
+# Set user defined number of processors in decomposeParDict
+set_parallel "$caseDir/system/decomposeParDict" "$nProc" || {
+    echo "Failed to set number of processors in decomposeParDict."
+    exit 1
+}
 
 # Adjust blockMeshDict based on user-defined grid type
 case "$gridType" in
