@@ -54,29 +54,27 @@ maxCo             0.2;      // can be controlled via FO_setMaxCo
 
 runTimeModifiable yes;
 
-foStartAverage    20;      // time to start averaging
+foStartAverage    20;       // time to start averaging
 
-foEndAverage      80;      // time to end averaging
+foEndAverage      80;       // time to end averaging
 
-foLfStart         20;      // start of acquisition (low frequency)
+foLfStart         20;       // start of acquisition (low frequency)
 
-foLfEnd           80;      // end of acquisition (low frequency)
+foLfEnd           80;       // end of acquisition (low frequency)
 
-foLfDeltaT        5;     // acquisition time (low frequency)
+foLfDeltaT        5;        // acquisition time (low frequency)
 
-foHfStart         20;      // start of acquisition (high frequency)
+foHfStart         20;       // start of acquisition (high frequency)
 
-foHfEnd           20.5;      // end of acquisition (high frequency)
+foHfEnd           20.5;     // end of acquisition (high frequency)
 
 foHfDeltaT        0.01;     // acquisition time (high frequency)
 
-foOutCorrInterval 3;     // interval for outerCorrectors update
+foOutCorrInterval 3;        // interval for outerCorrectors update
 
-foRelaxFactInterval 0.02; // interval for relaxation factor update
+foRelaxFactInterval 0.02;   // interval for relaxation factor update
 
-foDeltaTInterval 0.02;     // interval for deltaT update
-
-foDeltaTWindow   10;     // window size for deltaT update
+foDeltaTWindow   10;        // window size for deltaT update
 
 libs (
     "libfieldFunctionObjects.so"

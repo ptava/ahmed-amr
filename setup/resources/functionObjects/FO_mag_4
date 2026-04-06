@@ -40,5 +40,20 @@ mag2
     executeAtStart  true;
 }
 
-
+mag3
+{
+    type            mag;
+    libs            ("libfieldFunctionObjects.so");
+    field           vorticityMean;
+    result          vorticityMeanMag;
+    region          region0;
+    enabled         true;
+    log             true;
+    startTime       $../controlDict!foLfStart;
+    endTime         $../controlDict!foLfEnd;
+    executeControl  runTime;
+    executeInterval $../controlDict!foLfDeltaT;
+    writeControl    writeTime;
+    executeAtStart  true;
+}
 // ************************************************************************* //
