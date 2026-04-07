@@ -3,7 +3,7 @@ Exploit ahmed body high fidelity simulations to validate SA-URANS+AMR approach. 
 
 Starting grid will be the coarse grid used in the reference DDES simulations.
 
-High-fidelity dataset relies on "fine" grid discretization.
+"High-fidelity" dataset relies on "fine" grid discretization.
 
 coarse: 3.4M
 medium: 9.7M
@@ -18,10 +18,16 @@ Allocate additional resources for AMR to match resources available in the finest
 Available data on whole domain: force coefficients and flow fields
 
 - coefficients over time and mean values
-- mean flow fields for probes location with statistical metrics for comparison
+- mean flow fields 
+
+Dataset has been sampled to create a qualitative/quantitative between current simulations and reference dataset, with probes placed nearby the Ahmed body and in the wake region.
 
 ## TODO
--[ ] prepare probes function object for mean quantities comparison (U, p)
+-[ ] prepare probes function object for mean quantities comparison (`UMeanMag`, `pMean`, `vorticityMeanMag`)
 -[ ] prepare setup for SA-URANS with AMR
 -[ ] run SA-URANS without AMR on coarse grid
 -[ ] run SA-URANS with AMR on coarse grid (examples of resources optimization)
+
+>[!NOTE]
+> maxCourant detected at 1.3 considering dataset setup and coarse grid
+> "set.." type of function objects do not work with "collated" fileHandler

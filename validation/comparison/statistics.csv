@@ -1,0 +1,11 @@
+Date,2026-04-01 08:58:55
+Software,postprocess4validation
+Version,0.1.0a0
+School,Scuola Superiore Sant'Anna di Pisa
+Reference Laboratory,SMART Lab - Biorobotic Institute
+Author,smartlab
+
+Id,NMSE-UMeanMag,MG-UMeanMag,GV-UMeanMag
+fine_sampled,0.0,1.002,1.0
+medium_sampled,0.0,1.005,1.001
+coarse_sampled,0.0,1.006,1.002
