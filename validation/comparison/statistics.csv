@@ -1,11 +1,11 @@
-Date,2026-04-01 08:58:55
+Date,2026-04-08 08:20:33
 Software,postprocess4validation
 Version,0.1.0a0
 School,Scuola Superiore Sant'Anna di Pisa
 Reference Laboratory,SMART Lab - Biorobotic Institute
 Author,smartlab
 
-Id,NMSE-UMeanMag,MG-UMeanMag,GV-UMeanMag
-fine_sampled,0.0,1.002,1.0
-medium_sampled,0.0,1.005,1.001
-coarse_sampled,0.0,1.006,1.002
+Id,             NMSE-UMeanMag, NMSE-vorticityMeanMag, MG-UMeanMag, MG-vorticityMeanMag, GV-UMeanMag, GV-vorticityMeanMag
+coarse_sampled, 0.00021,       0.76134,               1.00606,     0.63784,             1.00173,     4.56628
+medium_sampled, 0.00023,       18.81835,              1.00508,     1.00319,             1.00085,     5.23865
+fine_sampled,   5e-05,         0.11761,               1.00188,     0.97533,             1.00022,     2.48029
